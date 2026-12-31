@@ -8,17 +8,17 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mis XV Años · Maylen Ixchel">
 <meta property="og:description" content="Te invito a celebrar mis XV años el 1 de mayo de 2027. Ceremonia 4:30 pm y recepción 6:00 pm en Real Hacienda Del Bosque.">
-<meta property="og:image" content="https://xvmaylen.netlify.app/preview.jpg">
-<meta property="og:image:secure_url" content="https://xvmaylen.netlify.app/preview.jpg">
+<meta property="og:image" content="https://azaelaguilar2000.github.io/XV-Maylen-Ixchel/preview.jpg">
+<meta property="og:image:secure_url" content="https://azaelaguilar2000.github.io/XV-Maylen-Ixchel/preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://xvmaylen.netlify.app/">
+<meta property="og:url" content="https://azaelaguilar2000.github.io/XV-Maylen-Ixchel/">
 <meta property="og:locale" content="es_MX">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mis XV Años · Maylen Ixchel">
 <meta name="twitter:description" content="Te invito a celebrar mis XV años el 1 de mayo de 2027. Ceremonia 4:30 pm y recepción 6:00 pm en Real Hacienda Del Bosque.">
-<meta name="twitter:image" content="https://xvmaylen.netlify.app/preview.jpg">
+<meta name="twitter:image" content="https://azaelaguilar2000.github.io/XV-Maylen-Ixchel/preview.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
@@ -148,6 +148,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .menu a.act{background:var(--oro);color:var(--abismo)}
 .menu a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 
+/* PASE PERSONALIZADO */
+.para{margin-top:1.4rem;font-weight:700;font-size:1.1rem;color:var(--oro);text-shadow:0 1px 10px rgba(7,38,58,.95),0 0 4px rgba(7,38,58,.9)}
+.pase{max-width:340px;margin:1.6rem auto 0;padding:1.2rem 1rem;border:2px solid var(--oro);border-radius:1.2rem;background:linear-gradient(135deg,#1fa5a0,#0d4a5c);color:var(--perla);box-shadow:0 8px 24px rgba(7,38,58,.35)}
+.pase[hidden]{display:none}
+.pase-t{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--espuma)}
+.pase-n{font-size:2.3rem;line-height:1.2;color:var(--perla)}
+.pase-p{margin-top:.2rem}
+.pase label{display:block;margin-top:1rem;font-weight:700;font-size:.9rem;color:var(--espuma)}
+.pase select{margin-top:.4rem;width:100%;padding:.7rem 1rem;border-radius:.9rem;border:2px solid var(--oro);background:var(--perla);color:var(--abismo);font:inherit}
+
 /* VIDEO MÁGICO */
 .mag{padding:4.5rem 1.5rem;text-align:center;background:linear-gradient(180deg,rgba(7,38,58,.8),rgba(13,74,92,.72));border-top:1px solid rgba(242,207,139,.45)}
 .mag h2{color:var(--perla);margin-bottom:1rem}
@@ -209,6 +219,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <div class="aro"><img src="portada.gif" alt="Maylen"></div>
   <h1 class="nombre script">Maylen Ixchel<br>Aguilar Segura</h1>
   <p class="xv">MIS XV AÑOS</p>
+  <p class="para" id="para" hidden></p>
   <p class="desliza">Desliza para ver la invitación</p>
   <svg class="ola" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0,45 C240,95 480,0 720,40 C960,80 1200,5 1440,45 L1440,90 L0,90 Z" fill="#e8faf6"/>
@@ -317,6 +328,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <div class="in">
     <h2 class="script">Asistencia</h2>
     <p>¿Me acompañarás en este día tan especial? Por favor confirma tu asistencia por WhatsApp.</p>
+    <div class="pase" id="pase" hidden>
+      <p class="pase-t">Invitación para</p>
+      <p class="pase-n script" id="paseNombre"></p>
+      <p class="pase-p">Válido para <b id="pasePases"></b></p>
+      <label for="paseSel" id="paseLab">¿Cuántos asistirán?</label>
+      <select id="paseSel"></select>
+    </div>
     <div class="asis">
       <a class="boton" href="https://wa.me/525520351866?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Maylen." target="_blank" rel="noopener">Confirmar con papá<small>55 2035 1866</small></a>
       <a class="boton" href="https://wa.me/525516369093?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Maylen." target="_blank" rel="noopener">Confirmar con mamá<small>55 1636 9093</small></a>
@@ -432,6 +450,46 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     },{threshold:0.5}).observe(box);
   }
   estado();
+})();
+</script>
+<script>
+(function(){
+  var q=new URLSearchParams(window.location.search);
+  var n=(q.get('n')||'').replace(/[\u0000-\u001f]/g,' ').trim().slice(0,60);
+  var p=parseInt(q.get('p'),10);
+  if(!(p>=1&&p<=30))p=0;
+  if(!n&&!p)return;
+  var para=document.getElementById('para'),pase=document.getElementById('pase');
+  var sel=document.getElementById('paseSel'),lab=document.getElementById('paseLab');
+  var enl=document.querySelectorAll('.asis a.boton'),tels=[];
+  for(var i=0;i<enl.length;i++){var m=enl[i].getAttribute('href').match(/wa\.me\/(\d+)/);tels.push(m?m[1]:'')}
+  para.textContent='Invitación para '+(n||'ti')+(p?' · '+(p===1?'1 pase':p+' pases'):'');
+  para.hidden=false;
+  document.getElementById('paseNombre').textContent=n||'Invitado especial';
+  var pp=document.getElementById('pasePases');
+  if(p){pp.textContent=(p===1?'1 persona':p+' personas')}else{pp.parentNode.hidden=true}
+  if(p){
+    for(var k=p;k>=1;k--){var o=document.createElement('option');o.value=k;o.textContent=(k===1?'1 persona':k+' personas');sel.appendChild(o)}
+    var no=document.createElement('option');no.value=0;no.textContent='No podremos asistir';sel.appendChild(no);
+  }else{sel.hidden=true;lab.hidden=true}
+  function texto(){
+    var k=p?parseInt(sel.value,10):-1;
+    var quien=n?('Hola, somos '+n+'. '):'Hola, ';
+    if(k===0)return quien+'Lamentablemente no podremos asistir a los XV años de Maylen.';
+    if(k>0){
+      var cuantos=(k===p)?(p===1?'asistiré 1 persona':'asistiremos las '+p+' personas'):'asistiremos '+k+' de '+p+' personas';
+      return quien+'Confirmamos nuestra asistencia a los XV años de Maylen: '+cuantos+'.';
+    }
+    return quien+'Confirmamos nuestra asistencia a los XV años de Maylen.';
+  }
+  function actualizar(){
+    var t=encodeURIComponent(texto());
+    for(var i=0;i<enl.length;i++){if(tels[i])enl[i].setAttribute('href','https://wa.me/'+tels[i]+'?text='+t)}
+  }
+  sel.addEventListener('change',actualizar);
+  actualizar();
+  pase.hidden=false;
+  var mn=document.getElementById('mnombre');if(mn&&n)mn.value=n;
 })();
 </script>
 <audio id="musica" loop preload="auto" src="musica.mp3"></audio>
